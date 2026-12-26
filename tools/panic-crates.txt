@@ -1,0 +1,10 @@
+# The crates that read outside data, and the programs they are in: panic-sites (AD-2).
+paranoid-dbus
+paranoid-dbus-probe bin=dbus-probe
+
+# Out of memory ends the process, whatever is done here. What strangers send is bounded: 16 MiB and a million values
+# for a message (docs/design.md).
+not-listed: alloc::raw_vec::handle_error
+not-listed: alloc::alloc::handle_alloc_error
+# The standard library stops where another panic left its map half changed.
+not-listed: llvm.trap

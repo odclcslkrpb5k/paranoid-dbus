@@ -1,0 +1,19 @@
+[package]
+name = "paranoid-dbus-probe"
+description = "Asks and hears a bus from the command line: a tool to try paranoid-dbus with"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "dbus-probe"
+path = "src/main.rs"
+
+[dependencies]
+paranoid-dbus.workspace = true
+
+[lints]
+workspace = true
