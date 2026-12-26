@@ -21,6 +21,12 @@ RUN apt-get update --error-on=any \
       build-essential curl git shellcheck dbus-daemon libglib2.0-bin python3-gi \
  && rm -rf /var/lib/apt/lists/*
 
+# dbus-daemon does not start for a user without a name, and the container runs as whoever has the tree: 1000 has one in the
+# base, and GitHub's runner is 1001.
+RUN for id in $(seq 1001 1999); do \
+      printf 'user%s:x:%s:%s::/tmp:/usr/sbin/nologin\n' "$id" "$id" "$id" >> /etc/passwd || exit 1; \
+    done
+
 ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo PATH=/opt/cargo/bin:$PATH
 ARG RUSTUP=1.29.2 RUSTUP_SHA256=5be191e8c70a5007074254cb74d78dbfdd25cd5a61c27de7b8e5410122ec24f4
 RUN curl -fsSL -o /tmp/rustup-init "https://static.rust-lang.org/rustup/archive/$RUSTUP/x86_64-unknown-linux-gnu/rustup-init" \

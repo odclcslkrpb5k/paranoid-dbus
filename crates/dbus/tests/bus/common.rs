@@ -32,6 +32,7 @@ impl Daemon {
             .expect("dbus-daemon runs");
         let mut address = String::new();
         BufReader::new(child.stdout.take().unwrap()).read_line(&mut address).unwrap();
+        assert!(!address.is_empty(), "dbus-daemon ended at once: what it says is above");
         Self { child, address: address.trim().to_owned() }
     }
 
